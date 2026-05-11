@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>逃げるボタン</title>
+    <style>
+        #escape-button {
+            position: absolute; /* 自由に動かすために必須 */
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.1s ease; /* 動きを滑らかにする */
+        }
+    </style>
+</head>
+<body>
+
+    <button id="escape-button">クリックしてみて！</button>
+
+    <script>
+        const btn = document.getElementById('escape-button');
+
+        btn.addEventListener('mouseover', () => {
+            // 画面の幅と高さから、ボタンがはみ出さない範囲を計算
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+
+            // 新しい位置を設定
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        });
+
+        btn.addEventListener('click', () => {
+            alert('おめでとう！捕まえましたね！');
+        });
+    </script>
+</body>
+</html>
